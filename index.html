@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Botadex v21 BE</title>
+<link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#1f5b3c">
+</head>
+<body>
+<header class="hero">
+  <div>
+    <span class="eyebrow">Formation autonome flore-habitats</span>
+    <h1>🌿 Botadex v21 BE</h1>
+    <p>Flore · habitats · relevés · échantillonnage · bioévaluation</p>
+  </div>
+  <button id="installBtn" hidden>Installer</button>
+</header>
+
+<main>
+  <section class="stats">
+    <div><b id="stTotal">0</b><span>taxons</span></div>
+    <div><b id="stSeen">0</b><span>vus</span></div>
+    <div><b id="stKnown">0</b><span>connus</span></div>
+    <div><b id="stMaster">0</b><span>maîtrisés</span></div>
+  </section>
+
+  <section class="level">
+    <div><b id="levelName">Débutante</b><span id="levelText">0 / 1000</span></div>
+    <div class="bar"><i id="levelBar"></i></div>
+  </section>
+
+  <nav class="nav">
+    <button data-screen="home" class="active">Accueil</button>
+    <button data-screen="learn">Apprendre</button>
+    <button data-screen="explore">Explorer</button>
+    <button data-screen="field">Terrain</button>
+    <button data-screen="profile">Profil</button>
+  </nav>
+
+  <section id="home" class="screen active">
+    <div class="welcome">
+      <h2>Bonjour Sarah 🌿</h2>
+      <p>Ton objectif : apprendre vite, bien, et raisonner comme une écologue de terrain.</p>
+      <button onclick="showScreen('learn')">Commencer ma session</button>
+    </div>
+    <div class="grid">
+      <button class="tile" onclick="showScreen('learn')"><span>🎓</span><b>Apprendre</b><small>coach, défis, révisions</small></button>
+      <button class="tile" onclick="showScreen('explore')"><span>🧭</span><b>Explorer</b><small>plantes, clé, enjeux</small></button>
+      <button class="tile" onclick="showScreen('field')"><span>🏞️</span><b>Terrain</b><small>EUNIS, phyto, bioéval</small></button>
+      <button class="tile" onclick="openModal('sources')"><span>📌</span><b>Sources</b><small>DREAL, CBN, INPN, OFB</small></button>
+    </div>
+  </section>
+
+  <section id="learn" class="screen">
+    <div class="card">
+      <h2>🎓 Coach d’apprentissage</h2>
+      <p id="coachText"></p>
+      <div class="actions">
+        <button onclick="startChallenge()">Défi intelligent</button>
+        <button onclick="startVisual()">Flashcard photo</button>
+        <button onclick="renderWeakness()">Mes points faibles</button>
+      </div>
+      <div id="learnBox"></div>
+    </div>
+    <div class="grid">
+      <button class="tile" onclick="openModal('path')"><span>🪜</span><b>Parcours</b><small>du débutant au terrain</small></button>
+      <button class="tile" onclick="openModal('compare')"><span>⚖️</span><b>Comparer</b><small>éviter les confusions</small></button>
+      <button class="tile" onclick="openModal('glossary')"><span>📚</span><b>Glossaire illustré</b><small>termes visuels</small></button>
+    </div>
+  </section>
+
+  <section id="explore" class="screen">
+    <div class="searchbar">
+      <input id="search" placeholder="Rechercher plante, famille, habitat, statut...">
+      <select id="familyFilter"><option value="">Toutes familles</option></select>
+      <select id="statusFilter"><option value="">Tous statuts</option><option value="unknown">Pas encore</option><option value="seen">Vue</option><option value="progress">Progression</option><option value="known">Connue</option><option value="mastered">Maîtrisée</option></select>
+    </div>
+    <div class="chips">
+      <button onclick="quickFilter('protected')">🛡️ Protégées</button>
+      <button onclick="quickFilter('invasive')">⚠️ Invasives</button>
+      <button onclick="quickFilter('humide')">💧 Humides</button>
+      <button onclick="quickFilter('conifères')">🌲 Conifères</button>
+      <button onclick="quickFilter('fougères')">🌿 Fougères</button>
+      <button onclick="openModal('identify')">🧭 Identifier</button>
+    </div>
+    <div id="plantList" class="plant-list"></div>
+  </section>
+
+  <section id="field" class="screen">
+    <div class="grid">
+      <button class="tile" onclick="openModal('eunis')"><span>🏞️</span><b>EUNIS</b><small>habitats + plantes repères</small></button>
+      <button class="tile" onclick="openModal('phyto')"><span>🌱</span><b>Phyto</b><small>cortèges et syntaxons</small></button>
+      <button class="tile" onclick="openModal('enjeux')"><span>📊</span><b>Bioévaluation</b><small>enjeu pressenti</small></button>
+      <button class="tile" onclick="openModal('soils')"><span>🪨</span><b>Sols</b><small>pH, trophie, hydromorphie</small></button>
+      <button class="tile" onclick="openModal('sampling')"><span>📐</span><b>Échantillonnage</b><small>quelle méthode choisir</small></button>
+      <button class="tile" onclick="openModal('releveGuide')"><span>🌿</span><b>Relevé guidé</b><small>Braun-Blanquet + strates</small></button>
+      <button class="tile" onclick="openModal('bioevalPro')"><span>📊</span><b>Bioéval Pro</b><small>score technique BE</small></button>
+      <button class="tile" onclick="openModal('report')"><span>🧾</span><b>Rapport</b><small>phrases pro</small></button>
+      <button class="tile" onclick="openModal('cases')"><span>🧪</span><b>Cas pratiques</b><small>exercices écologue</small></button>
+    </div>
+    <div class="card">
+      <h2>📝 Carnet terrain rapide</h2>
+      <input id="surveyTitle" placeholder="Titre / lieu">
+      <textarea id="surveyText" placeholder="Date, habitat, espèces, recouvrement, remarques..."></textarea>
+      <button onclick="saveSurvey()">Enregistrer</button>
+      <div id="surveyList"></div>
+    </div>
+  </section>
+
+  <section id="profile" class="screen">
+    <div class="card">
+      <h2>Profil & sauvegarde</h2>
+      <p>Ta progression, tes notes et tes relevés sont stockés localement sur ce téléphone.</p>
+      <button onclick="exportData()">Exporter ma sauvegarde</button>
+      <textarea id="exportBox" placeholder="Sauvegarde JSON"></textarea>
+      <button onclick="importData()">Importer</button>
+    </div>
+  </section>
+</main>
+
+<dialog id="modal"><div id="modalContent"></div><button class="close" onclick="modal.close()">Fermer</button></dialog>
+
+<script src="plants.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

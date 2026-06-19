@@ -1,0 +1,15 @@
+{
+  "name": "Botadex v21 BE",
+  "short_name": "Botadex v21",
+  "start_url": "index.html",
+  "display": "standalone",
+  "background_color": "#f8fcf6",
+  "theme_color": "#1f5b3c",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
